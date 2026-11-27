@@ -328,7 +328,8 @@ function eaw_unreachable_slugs() {
 			$drafts[] = $slug;
 		}
 	}
-	return array_merge( $drafts, eaw_unpublished_seed_articles() );
+	/* filter eaw_unreachable_slugs: โมดูลอื่นเพิ่ม slug ที่ซ่อนชั่วคราวได้ (eawhide.php · /ea-wing/ ตอนซ่อน EA WING) */
+	return (array) apply_filters( 'eaw_unreachable_slugs', array_merge( $drafts, eaw_unpublished_seed_articles() ) );
 }
 add_filter( 'the_content', 'eaw_unlink_draft_pages', 15 );
 

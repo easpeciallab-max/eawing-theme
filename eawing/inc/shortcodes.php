@@ -93,6 +93,10 @@ function eaw_sc_ea( $atts ) {
 		}
 		return esc_html( $item['file'] . '.ex5' );
 	}
+	/* ซ่อน EA WING (eawhide.php): [eawing_ea] ในบทความชี้ไป WING TWIN (ทองคำ XAUUSD M1 เหมือนกัน · ช่วง Backtest มาตรฐานเดียวกัน) */
+	if ( 'bt_range' !== $atts['field'] && function_exists( 'eaw_eawing_hidden' ) && eaw_eawing_hidden() && function_exists( 'eaw_product' ) && eaw_product( 'twin' ) ) {
+		return eaw_sc_ea( array( 'field' => $atts['field'], 'product' => 'twin' ) );
+	}
 	switch ( $atts['field'] ) {
 		case 'name':
 			return esc_html( eaw_ea_name() );

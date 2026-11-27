@@ -1008,7 +1008,8 @@ function eaw_pages_tests_top( $type ) {
 
 				<?php
 				/* Forward Test ไม่มีช่องผลหรือรูปผล · ลิงก์บัญชีจริงบน Myfxbook อยู่ในเนื้อหาเพจ (ตัวเลขอัปเดตที่ Myfxbook ไม่คัดมาไว้ · 12 พ.ย. 2026) */
-				if ( $is_bt ) {
+				/* ซ่อน EA WING (eawhide.php) = ไม่แสดงช่องสถิติและภาพรายงานของ EA WING */
+				if ( $is_bt && ! ( function_exists( 'eaw_eawing_hidden' ) && eaw_eawing_hidden() ) ) {
 					eaw_pages_stats( 'bt', 8, $type );
 					eaw_media_slot(
 						$key,

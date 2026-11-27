@@ -96,8 +96,7 @@ function eaw_go_defaults( $d ) {
 			'go_step4_badge'         => '',
 			'go_download_line_label' => eaw_go_legacy( 'go_step4', 'ขอรับไฟล์ EA ทาง LINE' ),
 			'go_fast_img'            => 'assets/img/products/ea-wing-go-card-v2.webp',
-			/* เจ้าของสั่งเอาการ์ด EA WING ออกจาก /go ชั่วคราว 27 พ.ย. 2026 (ว่าง = ไม่แสดงการ์ดและปุ่มอ่านก่อนใช้) · เอากลับ: ใส่ 'assets/downloads/EA_WING_V26.11.zip' */
-			'go_fast_url'            => '',
+			'go_fast_url'            => 'assets/downloads/EA_WING_V26.11.zip',
 			'go_fast_alt'            => 'ดาวน์โหลด EA WING Expert Advisor สำหรับ MT5',
 			'go_fast_label'          => 'ดาวน์โหลด EA WING V26.11',
 			'go_fast_version'        => 'V26.11',
