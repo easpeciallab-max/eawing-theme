@@ -212,43 +212,42 @@ function eaw_eawhide_is_hidden_url( $url ) {
 	return '/ea-wing/' === trailingslashit( $path ) || 'modes' === $frag;
 }
 
-/* เมนู: ตัดรายการ EA WING · รายการแม่ที่ลิงก์ /ea-wing/ ให้ชี้ไปลูกตัวแรกที่เหลือ */
-add_filter(
-	'wp_nav_menu_objects',
-	static function ( $items ) {
-		if ( ! eaw_eawing_hidden() ) {
-			return $items;
+/* เมนู (หัวเว็บ + คอลัมน์ท้ายเว็บ): ตัดรายการ EA WING · รายการแม่ที่ลิงก์ /ea-wing/ ให้ชี้ไปลูกตัวแรกที่เหลือ */
+add_filter( 'wp_nav_menu_objects', 'eaw_eawhide_menu_items', 20 );
+add_filter( 'eaw_chrome_index_menu_items', 'eaw_eawhide_menu_items' );
+
+function eaw_eawhide_menu_items( $items ) {
+	if ( ! eaw_eawing_hidden() ) {
+		return $items;
+	}
+	$parents = array();
+	foreach ( $items as $item ) {
+		if ( $item->menu_item_parent ) {
+			$parents[ (int) $item->menu_item_parent ][] = $item;
 		}
-		$parents = array();
-		foreach ( $items as $item ) {
-			if ( $item->menu_item_parent ) {
-				$parents[ (int) $item->menu_item_parent ][] = $item;
-			}
+	}
+	$keep = array();
+	foreach ( $items as $item ) {
+		if ( ! eaw_eawhide_is_hidden_url( $item->url ) ) {
+			$keep[] = $item;
+			continue;
 		}
-		$keep = array();
-		foreach ( $items as $item ) {
-			if ( ! eaw_eawhide_is_hidden_url( $item->url ) ) {
-				$keep[] = $item;
-				continue;
-			}
-			$children = isset( $parents[ (int) $item->ID ] ) ? $parents[ (int) $item->ID ] : array();
-			$children = array_values(
-				array_filter(
-					$children,
-					static function ( $c ) {
-						return ! eaw_eawhide_is_hidden_url( $c->url );
-					}
-				)
-			);
-			if ( $children ) {
-				$item->url = $children[0]->url;
-				$keep[]    = $item;
-			}
+		$children = isset( $parents[ (int) $item->ID ] ) ? $parents[ (int) $item->ID ] : array();
+		$children = array_values(
+			array_filter(
+				$children,
+				static function ( $c ) {
+					return ! eaw_eawhide_is_hidden_url( $c->url );
+				}
+			)
+		);
+		if ( $children ) {
+			$item->url = $children[0]->url;
+			$keep[]    = $item;
 		}
-		return $keep;
-	},
-	20
-);
+	}
+	return $keep;
+}
 
 /* เพจ /ea-wing/ → หน้าแรก (302 · ชั่วคราว) */
 add_action(

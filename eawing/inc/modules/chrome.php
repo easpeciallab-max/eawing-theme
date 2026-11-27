@@ -684,6 +684,8 @@ function eaw_chrome_index_items() {
 	$locations = function_exists( 'get_nav_menu_locations' ) ? get_nav_menu_locations() : array();
 	if ( ! empty( $locations['primary'] ) ) {
 		$menu_items = wp_get_nav_menu_items( (int) $locations['primary'] );
+		/* filter eaw_chrome_index_menu_items: โมดูลอื่นตัดรายการได้ (eawhide.php ตอนซ่อน EA WING) */
+		$menu_items = is_array( $menu_items ) ? apply_filters( 'eaw_chrome_index_menu_items', $menu_items ) : $menu_items;
 		if ( is_array( $menu_items ) ) {
 			foreach ( $menu_items as $menu_item ) {
 				if ( (int) $menu_item->menu_item_parent > 0 || ! eaw_chrome_url_ok( $menu_item->url ) ) {
