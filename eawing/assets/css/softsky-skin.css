@@ -976,3 +976,451 @@ body.style-softsky.link-hub-page {
 	background: var(--ss-bg) !important;
 	box-shadow: var(--ss-inset-sm) !important;
 }
+
+/* ==========================================================
+   16) แก้จากการตรวจทั้งเว็บ (3 ธ.ค. 2026 · ทุกหน้า ทุกขนาดจอ)
+   ========================================================== */
+
+/* ปุ่มรองที่ลิงก์ LINE OA (เช่น แพ็กเกจ Starter / VIP หน้าแรก): เขียวเสมอ (กฎปุ่มรองด้านบนห้ามชนะ) */
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"],
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"] {
+	border-color: transparent !important;
+	background: var(--line-green) !important;
+	color: #FFFFFF !important;
+	box-shadow: var(--ss-line-raise) !important;
+}
+
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"]:hover,
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"]:hover,
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"]:focus-visible,
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"]:focus-visible {
+	background: var(--line-green-dark) !important;
+	color: #FFFFFF !important;
+}
+
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"]:active,
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"]:active {
+	background: var(--line-green-dark) !important;
+	box-shadow: var(--ss-line-press) !important;
+}
+
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"] :is(.hm-btn-ic, .btn-ic, .btn-contact-ar),
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"] :is(.hm-btn-ic, .btn-ic, .btn-contact-ar) {
+	background: #FFFFFF !important;
+	color: var(--line-green) !important;
+	box-shadow: none !important;
+}
+
+.style-softsky a.btn.btn-ghost[href*="/ti/p/"] > svg.icon,
+.style-softsky a.btn.btn-ghost[href*="lin.ee/"] > svg.icon {
+	color: #FFFFFF !important;
+}
+
+/* เมนูแบบแผ่นเริ่มที่ ≤1080px (chrome.css) · แผ่นต้องทึบทั้งช่วง 821 ถึง 1080 ด้วย */
+@media (min-width: 821px) and (max-width: 1080px) {
+	.style-softsky .site-header .site-nav {
+		border: var(--ss-float-line);
+		background: var(--ss-surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: var(--ss-float) !important;
+	}
+
+	.style-softsky .site-header .nav-list .sub-menu {
+		border: 0;
+		background: transparent;
+		box-shadow: none !important;
+	}
+}
+
+/* หน้าแรกจอแคบ: แผงแต่ละส่วนเรียบแล้ว จึงไม่ต้องมีขอบใน (เนื้อหาชิดขอบเท่า Hero) */
+@media (max-width: 820px) {
+	.style-softsky .hm-panel.glass-panel {
+		padding-inline: 8px !important;
+	}
+}
+
+/* หน้าแรกจอแคบ: การ์ดลอยใบล่างเลื่อนลงใต้กรอบภาพ ไม่ทับแถวเมนูของแผงจำลอง */
+@media (max-width: 560px) {
+	.style-softsky .hm-stage {
+		padding-bottom: 64px;
+	}
+
+	.style-softsky .hm-chip--b {
+		bottom: 0;
+	}
+}
+
+/* /go จอแคบ: เลขขั้นอยู่แถวเดียวกับหัวข้อ · คำอธิบายและหมายเหตุใช้ความกว้างเต็มช่อง */
+@media (max-width: 520px) {
+	.style-softsky .lh-step-head {
+		padding-left: 0;
+	}
+
+	.style-softsky .lh-step-title {
+		min-height: 36px;
+		padding-left: 48px;
+	}
+}
+
+/* /go จอ ≤360: ปุ่ม 3 ช่องเหลือ 2 คอลัมน์ ช่องสุดท้ายเต็มแถว ไม่ค้างครึ่งแถว */
+@media (max-width: 360px) {
+	.style-softsky .lh-tiles--3 > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ตารางจอแคบ (≤640px) เรียงเป็นการ์ดทีละแถว: กล่องนอกไม่มีกรอบ แถวเป็นการ์ดนูนสีพื้น */
+@media (max-width: 640px) {
+	.style-softsky .table-wrap.table-wrap--stack,
+	.style-softsky .cmp-wrap {
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+
+	.style-softsky .table-wrap--stack tr,
+	.style-softsky .cmp-table tbody tr {
+		border: 1px solid var(--ss-edge);
+		background: var(--ss-surface);
+		box-shadow: var(--ss-raise-sm) !important;
+	}
+
+	.style-softsky .cmp-table tbody td,
+	.style-softsky .cmp-table tbody tr:nth-child(even) > td {
+		background: var(--ss-surface);
+	}
+
+	.style-softsky .table-wrap--stack td {
+		overflow-wrap: break-word;
+	}
+}
+
+/* ตัวเลขในการ์ดข้อมูล: ไม่ตัดคำไทยกลางคำ */
+.style-softsky .stat-card-value {
+	overflow-wrap: break-word;
+}
+
+/* ปุ่มในการ์ดแพ็กเกจ จอ 861 ถึง 1100 (การ์ด 3 ใบแคบ): ตัดลูกศรท้าย ลดขนาดตัวอักษร ข้อความอยู่บรรทัดเดียว ไม่ขาดกลางคำ */
+@media (min-width: 861px) and (max-width: 1100px) {
+	.style-softsky .plan-card .plan-btn {
+		gap: 8px;
+		padding-inline: 12px;
+		font-size: 0.86rem;
+	}
+
+	.style-softsky .plan-card .plan-btn .btn-contact-ar {
+		display: none;
+	}
+
+	.style-softsky .plan-card .plan-btn.price-btn > span {
+		white-space: nowrap;
+	}
+}
+
+/* FAQ ที่เปิด: เครื่องหมายลบสีน้ำเงิน (ไม่ใช่ทอง) */
+.style-softsky .faq-block .faq-item[open] .faq-plus::before,
+.style-softsky .faq-block .faq-item[open] .faq-plus::after {
+	background: var(--blue);
+}
+
+/* สารบัญ: หัวข้อที่อ่านอยู่ = ช่องกดลึก */
+.style-softsky .longform-toc a:hover {
+	background: var(--ss-bg);
+}
+
+.style-softsky .longform-toc a.is-active {
+	background: var(--ss-bg);
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+/* ปุ่มแชร์ LINE: ตัวอักษรเขียวเข้มพอให้อ่านง่าย */
+.style-softsky .share-btn.share-line {
+	color: #036B30 !important;
+}
+
+/* กล่อง "บทความในชุดนี้" ท้ายบทความ: เรียบสีพื้น */
+.style-softsky .cluster-box {
+	border-color: var(--ss-rule);
+	background: var(--ss-bg);
+}
+
+.style-softsky .cluster-pillar {
+	background: var(--ss-surface);
+}
+
+/* หน้าเพจกฎหมายจอแคบ: หัวข้อที่มีเลขในตัวไม่ต้องเว้นที่ให้เลขอัตโนมัติ */
+@media (max-width: 640px) {
+	.style-softsky .lf-self-num > h2,
+	.style-softsky .lf-self-num .doc-section > h2 {
+		padding-left: 0;
+	}
+}
+
+/* หน้า 404: ตัวเลขกรมท่าเรียบ · ช่องค้นหาไม่มีกล่องซ้อน · ปุ่มค้นหากรมท่า */
+.style-softsky .error-code {
+	background: none;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	color: var(--navy);
+	-webkit-text-fill-color: currentColor;
+}
+
+.style-softsky .site-frame :is(.pg-search, .error-search) input {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+.style-softsky .error-search button {
+	background: var(--navy);
+	color: #FFFFFF;
+}
+
+/* คู่มือ: กล่องในแผงนูน (สรุปขั้นตอน เตรียมก่อนเริ่ม) = ช่องกดลึก ไม่ใช่การ์ดนูนซ้อน */
+.style-softsky :is(.gd-hero-panel, .gd-top-panel) .gd-box {
+	border-color: transparent !important;
+	background-color: var(--ss-bg) !important;
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+/* คู่มือ: การ์ดดาวน์โหลดในขั้นตอน = ช่องกดลึก */
+.style-softsky .gd-dl-card {
+	border-color: transparent;
+	background: var(--ss-bg);
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+/* คู่มือ: กรอบภาพในขั้นตอน = ช่องกดลึก */
+.style-softsky .gd-step-media .media-open {
+	border-color: transparent;
+	background: var(--ss-bg);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+/* คู่มือจอกว้าง: เลขขั้นอยู่แนวเดียวกับหัวข้อ (ไม่ลอยสูงกว่าเมื่อภาพสูง) */
+.style-softsky .gd-step--media .gd-step-main {
+	align-items: start;
+}
+
+/* คู่มือจอ ≤760px: เส้นเวลา เลขอยู่รางซ้าย การ์ดนูนอยู่ขวา (กล่องนอกไม่มีกรอบ) */
+@media (max-width: 760px) {
+	.style-softsky .gd-step {
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+	}
+
+	.style-softsky .gd-steps::before {
+		background: rgba(11, 92, 173, 0.2);
+	}
+
+	.style-softsky .gd-step-num {
+		border: 1px solid var(--ss-edge);
+		background: var(--ss-surface);
+		color: var(--gold-text);
+		box-shadow: var(--ss-raise-sm) !important;
+	}
+
+	.style-softsky .gd-step-card {
+		border: 1px solid var(--ss-edge);
+		background: var(--ss-surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: var(--ss-raise) !important;
+	}
+}
+
+/* เครื่องคำนวณ: ช่องผลลัพธ์ = ช่องกดลึก ตัวเลขกรมท่า (ไม่ใช้พื้นไล่สี) */
+.style-softsky .calc-out > div {
+	border-color: transparent;
+	background: var(--ss-bg);
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+.style-softsky .calc-out span {
+	color: var(--ash, #4A5878);
+}
+
+.style-softsky .calc-out strong {
+	color: var(--navy);
+}
+
+.style-softsky .calc.is-under [data-out="lot"] {
+	color: var(--bad);
+}
+
+/* ==========================================================
+   17) ตรวจซ้ำชั้นที่สอง (3 ธ.ค. 2026)
+   ========================================================== */
+
+/* จอ ≥821: header กว้างเต็มกรอบเว็บ (กรอบใช้ overflow-x: clip) · เงาตกลงล่างอย่างเดียว ไม่แผ่ออกข้าง จึงไม่ถูกตัดเป็นขอบตรงที่ขอบกรอบ */
+@media (min-width: 821px) {
+	.style-softsky .header-bar,
+	.style-softsky .site-header.scrolled .header-bar {
+		box-shadow: 0 16px 22px -18px rgba(10, 46, 102, 0.3), 0 3px 6px -3px rgba(10, 46, 102, 0.12) !important;
+	}
+}
+
+/* ห้ามการ์ดนูนซ้อนการ์ดนูน: ของในแผ่นเนื้อหายาว (เพจ บทความ คู่มือ) เป็นช่องกดลึก */
+.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) :is(.faq-item, .longform-toc, .calc) {
+	border-color: transparent !important;
+	background: var(--ss-bg) !important;
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) .faq-item[open] {
+	box-shadow: var(--ss-inset) !important;
+}
+
+.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) .cmp-wrap {
+	border: 1px solid var(--ss-rule) !important;
+	background: var(--ss-surface) !important;
+	box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+	.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) :is(.table-wrap--stack tr, .cmp-table tbody tr) {
+		border-color: transparent;
+		background: var(--ss-bg);
+		box-shadow: var(--ss-inset-sm) !important;
+	}
+
+	.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) :is(.cmp-table tbody td, .cmp-table tbody tr:nth-child(even) > td) {
+		background: var(--ss-bg);
+	}
+
+	.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) .cmp-wrap {
+		border: 0 !important;
+		background: transparent !important;
+	}
+
+	/* แผงผลทดสอบของหน้าสินค้าเรียบแล้ว ไม่ต้องมีขอบใน (การ์ดข้อมูลกว้างเท่าการ์ดหัวเพจ) */
+	.style-softsky .tests-panel.glass-panel {
+		padding-inline: 0 !important;
+	}
+}
+
+/* การ์ดข้อมูลจอแคบมาก: ตัวเลขเล็กลง คำไทยยาวไม่ต้องตัดกลางคำ */
+@media (max-width: 400px) {
+	.style-softsky .stat-card-value {
+		font-size: 1.04rem;
+	}
+}
+
+/* หน้าแรก: การ์ด 5 ใบใน 2 คอลัมน์ ใบสุดท้ายเต็มแถว */
+@media (min-width: 681px) {
+	.style-softsky .hp-story-grid > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ภาพหัวหน้าสินค้า (16:9) ไม่ถูกครอปเป็น 4:3 */
+.style-softsky .product-page .pg-hero-media--img .pg-squircle > img {
+	aspect-ratio: 16 / 9;
+}
+
+/* กล่องเล็กที่ยังเป็นกระจกขาว: breadcrumb วันที่ปรับปรุง หมายเหตุขั้นใน /go ภาพแบบพอดีกรอบ */
+.style-softsky :is(.pg-crumbs ol, .gd-hero .crumbs ol, .pg-updated) {
+	border-color: var(--ss-edge);
+	background: var(--ss-surface);
+}
+
+.style-softsky .lh-step-note {
+	background: var(--ss-surface);
+}
+
+.style-softsky .eaw-figure--fit {
+	border-color: transparent;
+	background: var(--ss-bg);
+	box-shadow: var(--ss-inset-sm) !important;
+}
+
+.style-softsky .eaw-figure--fit figcaption {
+	background: transparent;
+}
+
+/* "อ่านต่อ" และกล่องผู้เขียนท้ายบทความ: เรียบสีพื้น ไม่ไล่สี */
+.style-softsky :is(.related-links, .author-box) {
+	border-color: var(--ss-rule);
+	background: var(--ss-bg);
+}
+
+/* หน้าความเสี่ยง: ไม่มีแถบไล่สีบนการ์ด · เลขหัวข้อเหลืองเรียบ */
+.style-softsky .riskdoc-panel .riskdoc-block::before {
+	display: none;
+}
+
+.style-softsky,
+.style-softsky :is(.pg, .longform, .doc-sections, .calc) {
+	--pg-gold-tint: #FFF0B3;
+}
+
+.style-softsky .guide-steps > li::before {
+	background: #FFF0B3;
+}
+
+/* แผ่นเมนูมือถือ: ไอคอนช่องทางที่ไม่มีสีแบรนด์ = นูนสีพื้น · ซ่อนแถบล่างตอนเปิดเมนู (ไม่โผล่ใต้แผ่น) */
+.style-softsky .site-header .nav-social .social-link {
+	border-color: var(--ss-edge);
+	background: var(--ss-surface);
+	box-shadow: var(--ss-raise-sm) !important;
+}
+
+@media (max-width: 820px) {
+	.style-softsky.nav-open .mobile-app-nav.dock {
+		visibility: hidden;
+	}
+}
+
+/* การ์ดดาวน์โหลดในคู่มือ: ไอคอนชิดบนเมื่อชื่อยาวหลายบรรทัด */
+.style-softsky .gd-dl-head {
+	align-items: start;
+}
+
+.style-softsky .guide-content .related-links ul {
+	margin-left: 0;
+	padding-left: 0;
+}
+
+/* ขั้นตอนในเนื้อหา จอแคบ: เลขอยู่แถวเดียวกับหัวข้อ คำอธิบายใช้ความกว้างเต็มช่อง (แบบเดียวกับ /go) */
+@media (max-width: 520px) {
+	.style-softsky .guide-steps > li {
+		padding: 16px 14px;
+	}
+
+	.style-softsky .guide-steps > li::before {
+		top: 14px;
+		left: 14px;
+	}
+
+	.style-softsky .guide-steps > li > h3:first-child {
+		display: flex;
+		align-items: center;
+		min-height: 38px;
+		margin-bottom: 8px;
+		padding-left: 50px;
+	}
+}
+
+/* แผงผลทดสอบของหน้าสินค้าและแผงหน้าความเสี่ยงเรียบแล้ว: ไม่มีขอบใน ทุกขนาดจอ (ขอบการ์ดตรงกับการ์ดหัวเพจ) */
+.style-softsky :is(.tests-panel, .riskdoc-panel).glass-panel {
+	padding-inline: 0 !important;
+}
+
+/* แถวตารางแบบการ์ดในแผ่นเนื้อหา (จอแคบ): ช่องหัวแถวโปร่ง ไม่ทับเงากดลึกของแถว */
+@media (max-width: 640px) {
+	.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) .table-wrap--stack td,
+	.style-softsky :is(.entry-content.guide-content, .gd-longform > .container, .lf-card) .table-wrap--stack tbody tr:nth-child(even) td {
+		background: transparent;
+	}
+}
+
+/* "อ่านต่อ": ลูกศรติดกับข้อความลิงก์ (ไม่ตกบรรทัดเดี่ยว) สีเดียวกันทุกลิงก์ */
+.style-softsky .related-links a::after {
+	content: "\00a0→";
+	color: var(--blue);
+}
