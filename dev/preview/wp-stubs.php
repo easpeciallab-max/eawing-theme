@@ -47,6 +47,8 @@ function do_shortcode( $s ) {
 		'/\[(\w+)([^\]]*)\](?:(.*?)\[\/\1\])?/s',
 		function ( $m ) {
 			if ( ! isset( $GLOBALS['fx_sc'][ $m[1] ] ) ) { return $m[0]; }
+			$pre = apply_filters( 'pre_do_shortcode_tag', false, $m[1], shortcode_parse_atts( $m[2] ), $m );
+			if ( false !== $pre ) { return $pre; }
 			return call_user_func( $GLOBALS['fx_sc'][ $m[1] ], shortcode_parse_atts( $m[2] ), isset( $m[3] ) ? $m[3] : '' );
 		},
 		$s
