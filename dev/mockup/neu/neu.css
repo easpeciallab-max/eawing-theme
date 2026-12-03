@@ -1,0 +1,394 @@
+/* ==========================================================
+   EA WING · ต้นแบบดีไซน์ "Soft Sky" (นิวมอฟิซึมแบบผสม)
+   นิวมอฟิซึมเฉพาะการ์ดและปุ่ม · ส่วนอื่นเรียบบนพื้นสีเดียว
+   ต้นแบบเท่านั้น ยังไม่ใช่ CSS ของธีม (เจ้าของอนุมัติให้ใช้เงาได้ 3 ธ.ค. 2026)
+   ========================================================== */
+
+:root {
+	/* พื้นสีเดียวทั้งหน้า (ฟ้าเทาอ่อน เข้ากับน้ำเงินปีก) */
+	--bg: #E7EDF5;
+	--bg-deep: #DCE4EF;     /* ช่องกดลึก / แถบ */
+	--surface: #EDF2F8;     /* การ์ดยกนูน (สว่างกว่าพื้นนิดเดียว) */
+
+	/* คู่เงา: สว่างบนซ้าย · เข้มล่างขวา */
+	--sh-light: rgba(255, 255, 255, 0.95);
+	--sh-dark: rgba(150, 167, 192, 0.55);
+	--sh-dark-2: rgba(150, 167, 192, 0.34);
+
+	--raise-lg: 14px 14px 30px var(--sh-dark), -12px -12px 28px var(--sh-light);
+	--raise: 8px 8px 18px var(--sh-dark), -7px -7px 16px var(--sh-light);
+	--raise-sm: 4px 4px 10px var(--sh-dark), -4px -4px 9px var(--sh-light);
+	--inset: inset 5px 5px 11px var(--sh-dark-2), inset -5px -5px 11px var(--sh-light);
+	--inset-sm: inset 3px 3px 7px var(--sh-dark-2), inset -3px -3px 7px var(--sh-light);
+
+	/* ขอบบางช่วยให้เห็นขอบการ์ดชัดขึ้น (อ่านง่ายกว่านิวมอฟิซึมแท้) */
+	--edge: 1px solid rgba(255, 255, 255, 0.7);
+	--edge-soft: 1px solid rgba(10, 46, 102, 0.06);
+
+	--ink: #0F1F3D;
+	--ink-2: #33415F;
+	--muted: #56637F;
+
+	--blue: #0B5CAD;
+	--navy: #0A2E66;
+	--navy-9: #011D3B;
+	--yellow: #FDD023;
+	--yellow-hover: #F2C200;
+	--yellow-text: #806300;
+	--line: #06C755;
+	--ok: #16A34A;
+	--bad: #DC2626;
+	--warn: #B45309;
+
+	--r-xl: 32px;
+	--r-lg: 24px;
+	--r-md: 18px;
+	--r-sm: 12px;
+	--r-pill: 999px;
+
+	--font-display: "Kanit", "Noto Sans Thai", sans-serif;
+	--font-body: "Noto Sans Thai", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: 16px;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; margin: 0; color: var(--navy); }
+p { margin: 0; }
+.icon { width: 22px; height: 22px; flex: none; }
+
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- แถบบอกว่าเป็นต้นแบบ ---------- */
+.mock-bar {
+	background: var(--navy);
+	color: #fff;
+	font-size: 14px;
+	text-align: center;
+	padding: 8px 16px;
+}
+.mock-bar a { color: var(--yellow); font-weight: 600; }
+
+/* ==========================================================
+   ชิ้นส่วนนิวมอฟิซึม (ใช้กับการ์ดและปุ่มเท่านั้น)
+   ========================================================== */
+.neu {
+	background: var(--surface);
+	border: var(--edge);
+	border-radius: var(--r-lg);
+	box-shadow: var(--raise);
+}
+.neu--lg { box-shadow: var(--raise-lg); border-radius: var(--r-xl); }
+.neu-in {
+	background: var(--bg);
+	border-radius: var(--r-md);
+	box-shadow: var(--inset);
+}
+
+/* ปุ่ม: ยกนูน · ชี้ = ยกสูงขึ้นนิด · กด = ยุบลง */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 52px;
+	padding: 0 26px;
+	border: 0;
+	border-radius: var(--r-pill);
+	font: 600 16px/1 var(--font-display);
+	text-decoration: none;
+	cursor: pointer;
+	transition: box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid rgba(11, 92, 173, 0.45); outline-offset: 3px; }
+
+.btn-neu { background: var(--surface); color: var(--navy); box-shadow: var(--raise-sm); border: var(--edge); }
+.btn-neu:hover { box-shadow: var(--raise); }
+.btn-neu:active, .btn-neu.is-pressed { box-shadow: var(--inset-sm); }
+
+/* ปุ่มหลักเหลืองแฟลทสีเดียว (ไม่ไล่สี) · เงาของปุ่มสีใช้โทนเหลืองเข้ม */
+.btn-fire { background: var(--yellow); color: var(--navy); box-shadow: 6px 6px 14px rgba(194, 154, 0, 0.32), -6px -6px 14px var(--sh-light); }
+.btn-fire:hover { background: var(--yellow-hover); }
+.btn-fire:active, .btn-fire.is-pressed { box-shadow: inset 4px 4px 9px rgba(128, 99, 0, 0.35), inset -3px -3px 8px rgba(255, 240, 170, 0.8); }
+
+.btn-dark { background: var(--navy); color: #fff; box-shadow: 6px 6px 14px rgba(10, 46, 102, 0.3), -6px -6px 14px var(--sh-light); }
+.btn-dark:active, .btn-dark.is-pressed { box-shadow: inset 4px 4px 9px rgba(1, 29, 59, 0.6), inset -3px -3px 8px rgba(40, 90, 160, 0.5); }
+
+/* LINE เขียวเสมอ */
+.btn-line { background: var(--line); color: #fff; box-shadow: 6px 6px 14px rgba(6, 140, 60, 0.3), -6px -6px 14px var(--sh-light); }
+.btn-line:active, .btn-line.is-pressed { box-shadow: inset 4px 4px 9px rgba(3, 90, 38, 0.45), inset -3px -3px 8px rgba(120, 240, 170, 0.6); }
+
+.btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+/* กระเบื้องไอคอน: ช่องกดลึก ไอคอนสีแบรนด์ */
+.tile {
+	display: inline-grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 16px;
+	background: var(--bg);
+	box-shadow: var(--inset-sm);
+	color: var(--blue);
+	flex: none;
+}
+.tile--gold { color: var(--yellow-text); }
+.tile--navy { color: var(--navy); }
+.tile--line { color: var(--line); }
+
+/* ป้ายเล็ก */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: var(--r-pill);
+	background: var(--bg);
+	box-shadow: var(--inset-sm);
+	font-size: 14px;
+	color: var(--ink-2);
+}
+.chip--yellow { background: var(--yellow); box-shadow: none; color: var(--navy); font-weight: 600; }
+
+/* ==========================================================
+   หัวเว็บ: แคปซูลยกนูน · หน้าปัจจุบัน = ช่องกดลึก
+   ========================================================== */
+.site-head { position: sticky; top: 12px; z-index: 20; margin: 16px auto 0; }
+.head-bar {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 10px 12px 10px 20px;
+	border-radius: var(--r-pill);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.brand b { font: 700 20px/1 var(--font-display); color: var(--navy); }
+.brand small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 3px; }
+.nav { display: flex; gap: 4px; margin-inline: auto; }
+.nav a {
+	padding: 9px 16px;
+	border-radius: var(--r-pill);
+	text-decoration: none;
+	font-size: 15px;
+	color: var(--ink-2);
+}
+.nav a:hover { color: var(--navy); }
+.nav a.is-current { background: var(--bg); box-shadow: var(--inset-sm); color: var(--navy); font-weight: 600; }
+.head-dash { margin-left: auto; }
+.nav + .head-dash { margin-left: 0; }
+
+/* ==========================================================
+   ส่วนต่าง ๆ: พื้นเรียบ ไม่มีแผงครอบ · ใช้ระยะห่างแบ่งส่วน
+   ========================================================== */
+.sec { padding: 72px 0 0; }
+.sec-head { max-width: 760px; margin-bottom: 30px; }
+.sec-head h2 { font-size: clamp(26px, 3.2vw, 36px); }
+.sec-head p { margin-top: 10px; color: var(--muted); font-size: 17px; }
+.sec-head--center { margin-inline: auto; text-align: center; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding-top: 56px; }
+.hero h1 { font-size: clamp(36px, 5vw, 58px); }
+.hero h1 .sub { display: block; color: var(--blue); }
+.hero-text { margin-top: 18px; color: var(--ink-2); font-size: 18px; max-width: 560px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero-note { display: flex; gap: 10px; margin-top: 22px; font-size: 14px; color: var(--muted); max-width: 560px; }
+.hero-note .icon { color: var(--warn); width: 20px; height: 20px; margin-top: 2px; }
+.works { margin-top: 26px; }
+.works p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.works ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+
+/* แผง EA จำลอง (ไม่มีตัวเลขผล) */
+.panel { padding: 22px; }
+.panel-top { display: flex; justify-content: space-between; align-items: center; }
+.panel-top b { font: 700 18px/1 var(--font-display); color: var(--navy); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ok); font-weight: 600; }
+.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15); }
+.panel-screen { margin-top: 18px; padding: 18px; }
+.panel-screen svg { width: 100%; height: 140px; }
+.panel-rows { display: grid; gap: 12px; margin-top: 18px; }
+.panel-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--raise-sm); font-size: 15px; }
+.switch { width: 50px; height: 28px; border-radius: 99px; background: var(--bg); box-shadow: var(--inset-sm); position: relative; }
+.switch::after { content: ""; position: absolute; top: 4px; left: 26px; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); box-shadow: 2px 2px 5px rgba(11, 92, 173, .35); }
+.switch.is-off::after { left: 4px; background: #AEB9CB; box-shadow: 2px 2px 5px var(--sh-dark-2); }
+.panel-cap { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ---------- การ์ดสินค้า ---------- */
+.grid { display: grid; gap: 26px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.prod { padding: 16px; display: flex; flex-direction: column; }
+.prod-img { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--inset-sm); padding: 6px; background: var(--bg); }
+.prod-img img { border-radius: 14px; }
+.prod-body { padding: 18px 8px 6px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.prod-body h3 { font-size: 24px; }
+.prod-body h3 span { color: var(--blue); }
+.prod-tag { font-weight: 600; color: var(--ink-2); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.checks li { display: flex; gap: 10px; }
+.checks .icon { color: var(--ok); width: 20px; height: 20px; margin-top: 3px; }
+.checks .no { color: var(--bad); }
+.prod-foot { margin-top: auto; padding-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- การ์ดจุดเด่น ---------- */
+.feat { padding: 26px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; transition: box-shadow .2s ease; }
+.feat:hover { box-shadow: var(--raise-lg); }
+.feat:active { box-shadow: var(--inset); }
+.feat h3 { font-size: 19px; }
+.feat p { font-size: 15px; color: var(--muted); }
+.feat .more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--blue); font-weight: 600; }
+
+/* ---------- ขั้นตอน ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.step { padding: 22px; display: flex; gap: 16px; align-items: flex-start; }
+.step-no {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font: 700 18px/1 var(--font-display);
+	color: var(--navy);
+	background: var(--yellow);
+	box-shadow: 4px 4px 10px rgba(194, 154, 0, 0.3), -4px -4px 10px var(--sh-light);
+}
+.step h3 { font-size: 18px; }
+.step p { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.step a { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--blue); font-weight: 600; }
+
+/* ---------- แพ็กเกจ ---------- */
+.tier { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.tier.is-featured { box-shadow: var(--raise-lg); outline: 2px solid var(--yellow); outline-offset: -2px; }
+.tier-head { display: flex; justify-content: space-between; align-items: center; }
+.tier-head h3 { font-size: 22px; }
+.tier-price { padding: 16px 18px; }
+.tier-price b { font: 700 34px/1 var(--font-display); color: var(--navy); }
+.tier-price span { font-size: 14px; color: var(--muted); margin-left: 6px; }
+.tier .btn { margin-top: auto; }
+
+/* ---------- ตาราง (เรียบ อยู่ในการ์ด) ---------- */
+.table-card { padding: 10px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+th, td { text-align: left; padding: 14px 16px; vertical-align: top; }
+thead th { font-family: var(--font-display); font-weight: 600; color: var(--navy); background: var(--bg); }
+thead th:first-child { border-radius: 14px 0 0 14px; }
+thead th:last-child { border-radius: 0 14px 14px 0; }
+tbody tr + tr td { border-top: 1px solid rgba(10, 46, 102, 0.08); }
+tbody td:first-child { color: var(--ink-2); font-weight: 600; }
+
+/* ---------- FAQ: ปิด = ยกนูน · เปิด = กดลึก ---------- */
+.faq { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); align-items: start; }
+.faq details { border-radius: var(--r-md); background: var(--surface); box-shadow: var(--raise-sm); border: var(--edge); transition: box-shadow .2s ease; }
+.faq details[open] { background: var(--bg); box-shadow: var(--inset); border-color: transparent; }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; color: var(--navy); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 600 22px/1 var(--font-display); color: var(--blue); }
+.faq details[open] summary::after { content: "−"; }
+.faq .ans { padding: 0 20px 18px; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- กล่องเตือน / ความเสี่ยง (เรียบ ไม่นูน) ---------- */
+.callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); background: #FBF3E4; border: 1px solid #F1DDB6; color: #5B3A08; font-size: 15px; }
+.callout .icon { color: var(--warn); margin-top: 2px; }
+.callout--info { background: #E8F1FC; border-color: #CFE0F6; color: #12345E; }
+.callout--info .icon { color: var(--blue); }
+.risk { margin-top: 72px; padding: 30px; border-radius: var(--r-lg); background: #FBF3E4; border: 1px solid #F1DDB6; }
+.risk h2 { font-size: 24px; display: flex; gap: 10px; align-items: center; color: #5B3A08; }
+.risk h2 .icon { color: var(--warn); }
+.risk p { margin-top: 12px; color: #5B3A08; font-size: 15px; }
+.risk .btn { margin-top: 18px; }
+
+/* ---------- ชิ้นส่วน (ให้เจ้าของดูสถานะของปุ่ม) ---------- */
+.kit { padding: 28px; display: grid; gap: 22px; }
+.kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.kit-row > span { width: 140px; font-size: 14px; color: var(--muted); }
+.field { min-height: 52px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--bg); box-shadow: var(--inset); font: 16px var(--font-body); color: var(--ink); width: min(320px, 100%); }
+.field:focus { outline: 3px solid rgba(11, 92, 173, 0.35); }
+.seg { display: inline-flex; padding: 5px; border-radius: var(--r-pill); background: var(--bg); box-shadow: var(--inset-sm); gap: 4px; }
+.seg button { border: 0; background: transparent; padding: 10px 18px; border-radius: var(--r-pill); font: 600 14px var(--font-display); color: var(--muted); cursor: pointer; }
+.seg button.is-on { background: var(--surface); color: var(--navy); box-shadow: var(--raise-sm); }
+
+/* ---------- ท้ายเว็บ (เรียบ) ---------- */
+.foot { margin-top: 72px; padding: 48px 0 120px; border-top: 1px solid rgba(10, 46, 102, 0.08); }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+.foot h4 { margin: 0 0 12px; font: 600 16px var(--font-display); color: var(--navy); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.foot a { text-decoration: none; color: var(--ink-2); }
+.foot a:hover { color: var(--blue); }
+.foot-risk { margin-top: 28px; font-size: 13px; color: var(--muted); }
+
+/* ---------- แถบล่างมือถือ: แคปซูลยกนูน · ช่องปัจจุบัน = กดลึก ---------- */
+.dock { display: none; }
+
+/* ==========================================================
+   จอแคบ
+   ========================================================== */
+@media (max-width: 1024px) {
+	.grid-4 { grid-template-columns: repeat(2, 1fr); }
+	.steps { grid-template-columns: repeat(2, 1fr); }
+	.nav { display: none; }
+}
+@media (max-width: 860px) {
+	.hero { grid-template-columns: 1fr; gap: 36px; padding-top: 36px; }
+	.grid-3 { grid-template-columns: 1fr; }
+	.faq { grid-template-columns: 1fr; }
+	.foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+	.sec { padding-top: 56px; }
+	.grid-2, .grid-4, .steps { grid-template-columns: 1fr; }
+	.head-dash { display: none; }
+	.brand small { display: none; }
+	.hero-cta .btn { flex: 1 1 100%; }
+	.foot-grid { grid-template-columns: 1fr; }
+	.kit-row > span { width: 100%; }
+
+	.dock {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 6px;
+		position: fixed;
+		left: 12px;
+		right: 12px;
+		bottom: 12px;
+		z-index: 30;
+		padding: 8px;
+		border-radius: 26px;
+		background: var(--surface);
+		box-shadow: 8px 8px 20px var(--sh-dark), -6px -6px 16px var(--sh-light);
+		border: var(--edge);
+	}
+	.dock a {
+		display: grid;
+		justify-items: center;
+		gap: 2px;
+		padding: 8px 2px;
+		border-radius: 18px;
+		text-decoration: none;
+		font-size: 11.5px;
+		color: var(--ink-2);
+	}
+	.dock a .icon { width: 22px; height: 22px; color: var(--navy); }
+	.dock a.is-current { background: var(--bg); box-shadow: var(--inset-sm); color: var(--navy); font-weight: 600; }
+	.dock a.dock-line .icon { color: var(--line); }
+}

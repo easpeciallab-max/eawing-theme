@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EA WING · ต้นแบบ Soft Sky (นิวมอฟิซึมแบบผสม)</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+	<link rel="stylesheet" href="neu.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<defs>
+		<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+		<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+		<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+		<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+		<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+		<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+		<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+		<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></symbol>
+		<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></symbol>
+		<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></symbol>
+		<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/></symbol>
+		<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5-8.5-8.5z"/><circle cx="8" cy="8.5" r="1.4"/></symbol>
+		<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21V5.5z"/></symbol>
+		<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+		<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"/></symbol>
+		<symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></symbol>
+	</defs>
+</svg>
+
+<div class="mock-bar">ต้นแบบหน้าตา "Soft Sky" (นิวมอฟิซึมแบบผสม) ยังไม่ใช่เว็บจริง · ดูหน้า /go แบบใหม่ <a href="go.html">ที่นี่</a></div>
+
+<header class="site-head wrap">
+	<div class="head-bar neu">
+		<a class="brand" href="#"><img src="/theme/assets/img/brand/eawing-icon-96.webp" alt="" width="40" height="40"><span><b>EA WING</b><small>ผู้ช่วยเทรดอัตโนมัติสำหรับ MT5</small></span></a>
+		<nav class="nav" aria-label="เมนูหลัก">
+			<a class="is-current" href="#">หน้าแรก</a>
+			<a href="#products">สินค้า</a>
+			<a href="#">การทดสอบ</a>
+			<a href="#">คู่มือการใช้งาน</a>
+			<a href="#pricing">แพ็กเกจ</a>
+			<a href="#">บทความ</a>
+			<a href="#">ติดต่อ</a>
+		</nav>
+		<a class="btn btn-dark btn-sm head-dash" href="#"><svg class="icon"><use href="#i-gauge"/></svg>แดชบอร์ด</a>
+	</div>
+</header>
+
+<main class="wrap">
+
+	<!-- ============ HERO ============ -->
+	<section class="hero">
+		<div>
+			<h1>EA WING<span class="sub">ผู้ช่วยเทรดอัตโนมัติ สำหรับ MT5</span></h1>
+			<p class="hero-text">EA WING คือทีมงานคนไทยที่พัฒนา EA บน MetaTrader 5 ส่งคำสั่งซื้อขายให้เป็นไปตามแผนอย่างสม่ำเสมอ มีให้เลือกทั้ง EA เทรด Bitcoin และ EA เทรดทองคำ ปรับขนาด LOT บนแผงของ EA และมีทีมงานคอยตอบทาง LINE</p>
+			<div class="hero-cta">
+				<a class="btn btn-fire" href="#pricing">ดูแพ็กเกจ <svg class="icon"><use href="#i-arrow"/></svg></a>
+				<a class="btn btn-neu" href="go.html"><svg class="icon"><use href="#i-download"/></svg>เริ่มใช้งาน</a>
+			</div>
+			<p class="hero-note"><svg class="icon"><use href="#i-warn"/></svg><span>Forex และ CFD เสี่ยงสูง เงินในบัญชีอาจลดลงบางส่วนหรือจนหมด สิ่งที่เกิดขึ้นในอดีตไม่ใช่ตัวบอกอนาคต และ EA WING ไม่รับประกันกำไร</span></p>
+			<div class="works">
+				<p>ใช้งานร่วมกับ</p>
+				<ul>
+					<li class="chip">MetaTrader 5</li><li class="chip">Windows</li><li class="chip">iPhone</li><li class="chip">Android</li><li class="chip">VPS</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="panel neu neu--lg" aria-label="ภาพจำลองแผง EA">
+			<div class="panel-top"><b>EA Panel</b><span class="status">Connected to MT5</span></div>
+			<div class="panel-screen neu-in">
+				<svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+					<path d="M0 110 C40 100 60 70 100 78 S160 40 200 52 S260 96 300 70 S360 30 400 38" fill="none" stroke="#0B5CAD" stroke-width="3" stroke-linecap="round"/>
+					<path d="M0 110 C40 100 60 70 100 78 S160 40 200 52 S260 96 300 70 S360 30 400 38 V140 H0 Z" fill="#0B5CAD" opacity=".08"/>
+				</svg>
+			</div>
+			<div class="panel-rows">
+				<div class="panel-row">Auto Trading <span class="switch"></span></div>
+				<div class="panel-row">Risk Management <span class="switch"></span></div>
+				<div class="panel-row">พักหลังจบรอบ <span class="switch is-off"></span></div>
+			</div>
+			<p class="panel-cap">ภาพจำลองหน้าจอ EA ใช้ประกอบการอธิบาย ไม่ใช่ผลการเทรด</p>
+		</div>
+	</section>
+
+	<!-- ============ สินค้า ============ -->
+	<section class="sec" id="products">
+		<div class="sec-head">
+			<h2>EA ของ EA WING ทั้ง 2 ตัว</h2>
+			<p>เรียงตามเลขรุ่น ทั้งสองตัวทำงานบน MT5 เทรด Bitcoin 1 ตัวและทองคำ XAUUSD 1 ตัว ทำงานคนละวิธี ใช้บัญชีและเงินทุนต่างกัน แพ็กเกจเดียวใช้ได้ทุกตัว</p>
+		</div>
+		<div class="grid grid-2">
+			<article class="prod neu">
+				<div class="prod-img"><img src="/theme/assets/img/products/wing-btc-go-card-v1.webp" alt="การ์ดสินค้า WING BTC" width="960" height="480"></div>
+				<div class="prod-body">
+					<h3>WING BTC <span>2.1</span></h3>
+					<p class="prod-tag">กริด Bitcoin ชุด SKY</p>
+					<ul class="checks">
+						<li><svg class="icon"><use href="#i-check"/></svg>ขนาด LOTx1 ถึง LOTx64 · ทุน 10,250 ต่อ LOTx1 (เซนต์ = USC)</li>
+						<li><svg class="icon"><use href="#i-check"/></svg>เทรดทุกวันรวมเสาร์อาทิตย์ บัญชี Hedging</li>
+						<li><svg class="icon no"><use href="#i-x"/></svg>ไม่มีการตัดขาดทุน BTC ผันผวนสูง</li>
+					</ul>
+					<div class="prod-foot">
+						<a class="btn btn-neu btn-sm" href="#">ดูรายละเอียด <svg class="icon"><use href="#i-arrow"/></svg></a>
+					</div>
+				</div>
+			</article>
+			<article class="prod neu">
+				<div class="prod-img"><img src="/theme/assets/img/products/wing-twin-go-card-v2.webp" alt="การ์ดสินค้า WING TWIN" width="960" height="480"></div>
+				<div class="prod-body">
+					<h3>WING TWIN <span>26.11</span></h3>
+					<p class="prod-tag">ระบบสองทิศ พร้อมออเดอร์กู้เที่ยวค้าง</p>
+					<ul class="checks">
+						<li><svg class="icon"><use href="#i-check"/></svg>โปรไฟล์ WING LIFE ในตัว · LOTx1 ถึง LOTx32</li>
+						<li><svg class="icon"><use href="#i-check"/></svg>ไม่มีทุนแนะนำ ต้องรับ DD ของขนาดที่เลือกได้</li>
+						<li><svg class="icon no"><use href="#i-x"/></svg>ไม่มีการตัดขาดทุน ออเดอร์กู้เพิ่ม lot</li>
+					</ul>
+					<div class="prod-foot">
+						<a class="btn btn-neu btn-sm" href="#">ดูรายละเอียด <svg class="icon"><use href="#i-arrow"/></svg></a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<!-- ============ จุดเด่น ============ -->
+	<section class="sec">
+		<div class="sec-head">
+			<h2>EA WING ช่วยอะไรคุณได้บ้าง</h2>
+			<p>ระบบลงมือตามแผน ส่วนเรื่องเงินทุนและความเสี่ยง คุณยังเป็นคนกำหนด</p>
+		</div>
+		<div class="grid grid-4">
+			<a class="feat neu" href="#"><span class="tile"><svg class="icon"><use href="#i-gear"/></svg></span><h3>เทรดอัตโนมัติ</h3><p>เปิดออเดอร์ตามเงื่อนไขของระบบบนกราฟ Bitcoin หรือทองคำ ทำงานได้ตลอดเมื่อรันบน VPS</p><span class="more">อ่านต่อ <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+			<a class="feat neu" href="#"><span class="tile tile--gold"><svg class="icon"><use href="#i-sliders"/></svg></span><h3>เลือกขนาด LOT เอง</h3><p>ขนาดใหญ่ขึ้นเท่าไร กำไรและติดลบก็ใหญ่ขึ้นตาม เลือกขนาดที่เงินในบัญชีรับได้</p><span class="more">อ่านต่อ <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+			<a class="feat neu" href="#"><span class="tile"><svg class="icon"><use href="#i-phone"/></svg></span><h3>ติดตามจากมือถือ</h3><p>เปิดแอป MT5 ดูออเดอร์และยอดบัญชีได้ทุกที่</p><span class="more">อ่านต่อ <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+			<a class="feat neu" href="#"><span class="tile tile--navy"><svg class="icon"><use href="#i-shield"/></svg></span><h3>บริหารความเสี่ยง</h3><p>ตั้งช่วงเวลาเริ่มรอบใหม่ ใช้ปุ่มพักหลังจบรอบ และดูสถานะสิทธิ์กับมาร์จิ้นจากแผงบนกราฟ</p><span class="more">อ่านต่อ <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+		</div>
+	</section>
+
+	<!-- ============ ขั้นตอน ============ -->
+	<section class="sec">
+		<div class="sec-head">
+			<h2>เริ่มใช้งานใน 6 ขั้นตอน</h2>
+		</div>
+		<ol class="steps">
+			<li class="step neu"><span class="step-no">01</span><div><h3>เปิดบัญชี MT5</h3><p>สมัครกับโบรกเกอร์และยืนยันตัวตนให้เรียบร้อย</p><a href="#">ดูคู่มือ</a></div></li>
+			<li class="step neu"><span class="step-no">02</span><div><h3>ติดตั้ง MT5 และล็อกอิน</h3><p>เลือกแอปให้ตรงกับอุปกรณ์ แล้วเข้าบัญชีเทรด</p><a href="#">ดูคู่มือ</a></div></li>
+			<li class="step neu"><span class="step-no">03</span><div><h3>ฝากเงินเข้าบัญชี</h3><p>ทำรายการผ่านหน้าสมาชิกของโบรกเกอร์</p><a href="#">ดูคู่มือ</a></div></li>
+			<li class="step neu"><span class="step-no">04</span><div><h3>รับไฟล์และเปิดสิทธิ์</h3><p>ดาวน์โหลดไฟล์ แล้วส่งเลขบัญชีขอสิทธิ์ทาง LINE</p><a href="#">ดูคู่มือ</a></div></li>
+			<li class="step neu"><span class="step-no">05</span><div><h3>ติดตั้ง EA บน MT5</h3><p>วางไฟล์ใน Experts เปิด DLL และ Algo Trading</p><a href="#">ดูคู่มือ</a></div></li>
+			<li class="step neu"><span class="step-no">06</span><div><h3>รันบน VPS</h3><p>EA ทำงานได้ทั้งวันแม้คอมที่บ้านปิดอยู่</p><a href="#">ดูคู่มือ</a></div></li>
+		</ol>
+	</section>
+
+	<!-- ============ แพ็กเกจ ============ -->
+	<section class="sec" id="pricing">
+		<div class="sec-head">
+			<h2>แพ็กเกจ EA WING</h2>
+			<p>เริ่มปรึกษาฟรีทาง LINE แล้วเลือกแพ็กเกจที่ตรงกับวิธีใช้งานของคุณ ทีมงานยืนยันยอดในแชตก่อนชำระเงินทุกครั้ง</p>
+		</div>
+		<div class="grid grid-3">
+			<div class="tier neu">
+				<div class="tier-head"><h3>Starter</h3></div>
+				<div class="tier-price neu-in"><b>ฟรี</b><span>ปรึกษาก่อน</span></div>
+				<ul class="checks">
+					<li><svg class="icon"><use href="#i-check"/></svg>ปรึกษาทีมงานทาง LINE โดยไม่มีค่าใช้จ่าย</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>ดูภาพรวมการทำงาน ขนาด LOT และเงินที่ต้องมี</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>ดาวน์โหลดไฟล์กับคู่มือมาอ่านก่อนตัดสินใจได้</li>
+				</ul>
+				<a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE</a>
+			</div>
+			<div class="tier neu is-featured">
+				<div class="tier-head"><h3>Pro</h3><span class="chip chip--yellow">แนะนำ</span></div>
+				<div class="tier-price neu-in"><b>6,990</b><span>บาท · จ่ายครั้งเดียว</span></div>
+				<ul class="checks">
+					<li><svg class="icon"><use href="#i-check"/></svg>เปิดสิทธิ์ใช้งาน EA ได้ 1 ถึง 2 บัญชี MT5</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>คู่มือติดตั้งและคู่มือการใช้งานภาษาไทย</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>รับไฟล์รุ่นใหม่ตามรอบอัปเดต</li>
+				</ul>
+				<a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE</a>
+			</div>
+			<div class="tier neu">
+				<div class="tier-head"><h3>VIP</h3></div>
+				<div class="tier-price neu-in"><b>9,990</b><span>บาท · จ่ายครั้งเดียว</span></div>
+				<ul class="checks">
+					<li><svg class="icon"><use href="#i-check"/></svg>สิทธิ์ใช้งาน EA ตามจำนวนบัญชีที่ตกลงกัน</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>ทีมงานช่วยติดตั้งบนคอมพิวเตอร์หรือ VPS</li>
+					<li><svg class="icon"><use href="#i-check"/></svg>ช่วยตรวจการตั้งค่าก่อนเริ่มรันจริง</li>
+				</ul>
+				<a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE</a>
+			</div>
+		</div>
+		<div class="callout" style="margin-top:26px"><svg class="icon"><use href="#i-warn"/></svg><span>ไม่ว่าเลือกแพ็กเกจไหน ความเสี่ยงของการเทรดยังเท่าเดิม บัญชีขาดทุนได้เสมอ ศึกษาหน้าคำเตือนความเสี่ยงให้ครบก่อนชำระเงิน</span></div>
+	</section>
+
+	<!-- ============ ตาราง ============ -->
+	<section class="sec">
+		<div class="sec-head">
+			<h2>เทียบ EA ทั้ง 2 ตัวของ EA WING</h2>
+			<p>ตารางและเนื้อหายาวเป็นแบบเรียบ อ่านง่าย มีแค่กรอบการ์ดที่นูน</p>
+		</div>
+		<div class="table-card neu">
+			<table>
+				<thead><tr><th>หัวข้อ</th><th>WING BTC 2.1</th><th>WING TWIN 26.11</th></tr></thead>
+				<tbody>
+					<tr><td>สินค้าที่เทรด</td><td>Bitcoin (BTCUSD)</td><td>ทองคำ (XAUUSD)</td></tr>
+					<tr><td>กราฟและบัญชี</td><td>BTCUSD.c หรือ BTCUSD.s M1 บัญชี Hedging</td><td>XAUUSD.s M1 บัญชี Hedging สกุล USD</td></tr>
+					<tr><td>ขนาดออเดอร์</td><td>LOTx1 ถึง LOTx64</td><td>LOTx1 ถึง LOTx32</td></tr>
+					<tr><td>ตัดขาดทุนอัตโนมัติ</td><td>ไม่มี</td><td>ไม่มี</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- ============ FAQ ============ -->
+	<section class="sec">
+		<div class="sec-head">
+			<h2>สิ่งที่คนมักถามก่อนเริ่มใช้ EA WING</h2>
+			<p>ปิดอยู่ = ปุ่มนูน · เปิดแล้ว = กดยุบลง</p>
+		</div>
+		<div class="faq">
+			<details open><summary>EA WING ใช้กับ MT4 ได้ไหม?</summary><div class="ans">ไม่ได้ EA ของ EA WING ทำมาเพื่อ MetaTrader 5 อย่างเดียว ถ้าตอนนี้เทรดบน MT4 ให้ขอเปิดบัญชีประเภท MT5 กับโบรกเกอร์ก่อน</div></details>
+			<details><summary>ต้องเปิดคอมค้างไว้ทั้งวันไหม?</summary><div class="ans">EA ทำงานเฉพาะช่วงที่ MT5 เปิดอยู่และออนไลน์ ถ้าต้องการให้ทำงานต่อเนื่อง เราแนะนำ Windows VPS</div></details>
+			<details><summary>ควรมีเงินทุนเท่าไรถึงจะเริ่มได้?</summary><div class="ans">แต่ละตัวต้องการเงินไม่เท่ากัน ตัวเลขพร้อมเงื่อนไขอยู่ในหน้าสินค้าของแต่ละตัว และเริ่มกับบัญชีเดโมก่อน</div></details>
+			<details><summary>หยุด EA ได้ตลอดเวลาไหม?</summary><div class="ans">ได้ วิธีที่แนะนำคือกดปุ่มพักหลังจบรอบบนแผงของ EA ระบบจะไม่เริ่มรอบใหม่ แต่ยังดูแลออเดอร์ที่ถืออยู่จนปิด</div></details>
+		</div>
+	</section>
+
+	<!-- ============ ชิ้นส่วน ============ -->
+	<section class="sec">
+		<div class="sec-head">
+			<h2>ชิ้นส่วนที่ใช้ทั้งเว็บ</h2>
+			<p>ลองชี้และกดปุ่มดู ปุ่มจะยุบลงตอนกด</p>
+		</div>
+		<div class="kit neu">
+			<div class="kit-row"><span>ปุ่มหลัก (เหลือง)</span><a class="btn btn-fire" href="#">ดาวน์โหลด</a><a class="btn btn-fire is-pressed" href="#">ตอนกด</a></div>
+			<div class="kit-row"><span>ปุ่มรอง (กรมท่า)</span><a class="btn btn-dark" href="#">แดชบอร์ด</a><a class="btn btn-dark is-pressed" href="#">ตอนกด</a></div>
+			<div class="kit-row"><span>ปุ่มนูน (แทนปุ่มเส้น)</span><a class="btn btn-neu" href="#">อ่านคู่มือ</a><a class="btn btn-neu is-pressed" href="#">ตอนกด</a></div>
+			<div class="kit-row"><span>ปุ่ม LINE (เขียวเสมอ)</span><a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE</a><a class="btn btn-line is-pressed" href="#"><svg class="icon"><use href="#i-line"/></svg>ตอนกด</a></div>
+			<div class="kit-row"><span>ช่องกรอก</span><input class="field" type="text" placeholder="เช่น เครื่องคำนวณ Lot"></div>
+			<div class="kit-row"><span>ตัวเลือกแบบแท็บ</span><div class="seg"><button class="is-on" type="button">LOTx1</button><button type="button">LOTx2</button><button type="button">LOTx4</button></div></div>
+			<div class="kit-row"><span>กระเบื้องไอคอน</span><span class="tile"><svg class="icon"><use href="#i-gear"/></svg></span><span class="tile tile--gold"><svg class="icon"><use href="#i-sliders"/></svg></span><span class="tile tile--navy"><svg class="icon"><use href="#i-shield"/></svg></span><span class="tile tile--line"><svg class="icon"><use href="#i-line"/></svg></span></div>
+			<div class="kit-row"><span>กล่องข้อมูล (เรียบ)</span><div class="callout callout--info" style="flex:1"><svg class="icon"><use href="#i-info"/></svg><span>กล่องข้อความ ตาราง และเนื้อหายาวเป็นแบบเรียบ ไม่นูน เพื่อให้อ่านง่าย</span></div></div>
+		</div>
+	</section>
+
+	<!-- ============ ความเสี่ยง (เรียบ) ============ -->
+	<section class="risk">
+		<h2><svg class="icon"><use href="#i-warn"/></svg>ก่อนเริ่ม โปรดเข้าใจความเสี่ยงเหล่านี้</h2>
+		<p>Forex, CFD และสินทรัพย์ที่ซื้อขายด้วย Leverage เป็นการลงทุนที่เสี่ยงสูง ราคาขยับได้รวดเร็วจนเงินทุนของคุณลดลงบางส่วนหรือหมดทั้งก้อน WING BTC เป็นระบบกริดบน Bitcoin ที่ทบ lot เมื่อราคาวิ่งสวน ไม่มี SL และไม่ตัดขาดทุน WING TWIN เป็นระบบสองทิศที่ทบ lot ของออเดอร์กลับทิศ เพิ่มออเดอร์กู้ขนาดใหญ่เมื่อเที่ยวค้าง และไม่มีการตัดขาดทุน ถ้าราคาวิ่งทางเดียวไกลกว่าที่ระบบรับได้ บัญชีเสียหายหนักได้ถึงเสียเงินทั้งหมด</p>
+		<a class="btn btn-neu btn-sm" href="#"><svg class="icon"><use href="#i-shield"/></svg>เปิดหน้าคำเตือนความเสี่ยงฉบับเต็ม</a>
+	</section>
+
+</main>
+
+<footer class="foot">
+	<div class="wrap">
+		<div class="foot-grid">
+			<div><a class="brand" href="#"><img src="/theme/assets/img/brand/eawing-icon-96.webp" alt="" width="40" height="40"><span><b>EA WING</b><small>ผู้ช่วยเทรดอัตโนมัติสำหรับ MT5</small></span></a></div>
+			<div><h4>สินค้า</h4><ul><li><a href="#">WING BTC 2.1</a></li><li><a href="#">WING TWIN 26.11</a></li></ul></div>
+			<div><h4>คู่มือ</h4><ul><li><a href="#">วิธีติดตั้ง EA บน MT5</a></li><li><a href="#">เปิดบัญชีเทรด MT5</a></li><li><a href="#">VPS บน Windows</a></li></ul></div>
+			<div><h4>ข้อมูล</h4><ul><li><a href="#">ความเสี่ยงของการใช้ EA</a></li><li><a href="#">นโยบายความเป็นส่วนตัว</a></li><li><a href="#">ข้อกำหนดการใช้บริการ</a></li></ul></div>
+		</div>
+		<p class="foot-risk">การเทรดมีความเสี่ยงสูง ผลในอดีตไม่รับประกันอนาคต · อ่านคำเตือนความเสี่ยงฉบับเต็ม</p>
+	</div>
+</footer>
+
+<nav class="dock" aria-label="เมนูลัด">
+	<a class="is-current" href="#"><svg class="icon"><use href="#i-home"/></svg>หน้าแรก</a>
+	<a href="#"><svg class="icon"><use href="#i-gauge"/></svg>แดชบอร์ด</a>
+	<a href="#pricing"><svg class="icon"><use href="#i-tag"/></svg>แพ็กเกจ</a>
+	<a href="#"><svg class="icon"><use href="#i-book"/></svg>คู่มือ</a>
+	<a class="dock-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE</a>
+</nav>
+
+</body>
+</html>

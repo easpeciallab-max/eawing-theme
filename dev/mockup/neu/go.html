@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EA WING · ต้นแบบหน้า /go แบบ Soft Sky</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+	<link rel="stylesheet" href="neu.css">
+	<style>
+		/* หน้า /go: การ์ดใบเดียวกลางจอ บนพื้นสีเดียวกับทั้งเว็บ (แทนพื้นกรมท่าเข้ม + กระจก) */
+		.go { width: min(560px, 100% - 32px); margin: 28px auto 60px; }
+		.go-card { padding: 28px 22px 26px; }
+		.go-head { text-align: center; }
+		.go-logo { width: 92px; height: 92px; margin: 0 auto; border-radius: 28px; display: grid; place-items: center; background: var(--surface); box-shadow: var(--raise); }
+		.go-logo img { width: 60px; height: 60px; }
+		.go-head h1 { margin-top: 16px; font-size: 30px; }
+		.go-head p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+		.go-help { display: grid; gap: 12px; margin-top: 22px; }
+		.go-help .btn { width: 100%; }
+		.btn-openchat { background: #fff; color: #058A3B; box-shadow: var(--raise-sm); border: 2px solid var(--line); }
+		.btn-openchat:active { box-shadow: var(--inset-sm); }
+		.go-steps-title { margin: 30px 0 14px; text-align: center; font-size: 20px; }
+		.go-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+		.go-step { padding: 18px; border-radius: var(--r-lg); background: var(--bg); box-shadow: var(--inset); }
+		.go-step-top { display: flex; align-items: center; gap: 14px; }
+		.go-step-top .step-no { width: 42px; height: 42px; font-size: 16px; }
+		.go-step-top h2 { font-size: 18px; }
+		.go-step-top .chip { margin-left: auto; font-size: 12px; padding: 4px 10px; }
+		.go-step p { margin: 10px 0 0; font-size: 14.5px; color: var(--ink-2); }
+		.go-btns { display: grid; gap: 10px; margin-top: 14px; }
+		.go-btns .btn { width: 100%; min-height: 48px; font-size: 15px; }
+		.go-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+		.go-row .btn { min-height: 46px; padding: 0 8px; font-size: 14px; }
+		.go-prod { margin-top: 14px; padding: 12px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--raise-sm); }
+		.go-prod + .go-prod { margin-top: 14px; }
+		.go-prod-img { position: relative; border-radius: 14px; overflow: hidden; }
+		.go-ver { position: absolute; left: 10px; top: 10px; display: inline-flex; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; }
+		.go-ver b { color: var(--yellow); font-family: var(--font-display); }
+		.go-prod .btn { width: 100%; margin-top: 12px; min-height: 48px; font-size: 15px; }
+		.go-prod .btn + .btn { margin-top: 10px; }
+		.go-risk { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; }
+	</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<defs>
+		<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+		<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21V5.5z"/></symbol>
+		<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+		<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+		<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M16 12.5h4.5"/></symbol>
+		<symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></symbol>
+		<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"/></symbol>
+	</defs>
+</svg>
+
+<div class="mock-bar">ต้นแบบหน้า /go แบบ Soft Sky ยังไม่ใช่เว็บจริง · <a href="index.html">กลับไปหน้าแรกต้นแบบ</a></div>
+
+<main class="go">
+	<div class="go-card neu neu--lg">
+		<div class="go-head">
+			<div class="go-logo"><img src="/theme/assets/img/brand/eawing-icon-96.webp" alt="EA WING" width="60" height="60"></div>
+			<h1>EA WING</h1>
+			<p>ผู้ช่วยเทรดอัตโนมัติสำหรับ MT5</p>
+		</div>
+
+		<div class="go-help">
+			<a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ทัก LINE ปรึกษาทีมงาน</a>
+			<a class="btn btn-openchat" href="#"><svg class="icon"><use href="#i-chat"/></svg>เข้ากลุ่ม EA WING OpenChat</a>
+		</div>
+
+		<h2 class="go-steps-title">เริ่มใช้งาน EA WING ใน 6 ขั้นตอน</h2>
+		<ol class="go-steps">
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">1</span><h2>เปิดบัญชี MT5</h2></div>
+				<p>สมัครบัญชีกับ Zaurix (โบรกเกอร์พันธมิตรของ EA WING) ยืนยันอีเมลและตัวตน แล้วจดเลข Login ไว้</p>
+				<div class="go-btns">
+					<a class="btn btn-fire" href="#"><svg class="icon"><use href="#i-user"/></svg>สมัครบัญชี Zaurix</a>
+					<a class="btn btn-neu" href="#"><svg class="icon"><use href="#i-book"/></svg>คู่มือเปิดบัญชี</a>
+				</div>
+			</li>
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">2</span><h2>ติดตั้งแอป MT5 และล็อกอิน</h2></div>
+				<p>เลือกเครื่องที่ใช้ โหลดแอป MetaTrader 5 แล้วล็อกอินด้วย Login รหัสผ่าน และเซิร์ฟเวอร์</p>
+				<div class="go-row">
+					<a class="btn btn-neu" href="#">iPhone</a>
+					<a class="btn btn-neu" href="#">Android</a>
+					<a class="btn btn-neu" href="#">Windows</a>
+				</div>
+			</li>
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">3</span><h2>ฝากเงินเข้าบัญชีเทรด</h2></div>
+				<p>ฝากเงินผ่าน Portal ของ Zaurix ใช้เฉพาะเงินที่รับความเสี่ยงได้</p>
+				<div class="go-btns">
+					<a class="btn btn-fire" href="#"><svg class="icon"><use href="#i-wallet"/></svg>เข้า Portal Zaurix</a>
+					<a class="btn btn-neu" href="#"><svg class="icon"><use href="#i-book"/></svg>วิธีฝากเงินทีละขั้น</a>
+				</div>
+			</li>
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">4</span><h2>ดาวน์โหลดไฟล์ EA</h2></div>
+				<p>เลือกไฟล์ .zip ของ EA ที่จะใช้ แล้วส่งเลขบัญชี MT5 กับชื่อเซิร์ฟเวอร์ให้ทีมงานเปิดสิทธิ์</p>
+				<div class="go-prod">
+					<div class="go-prod-img"><img src="/theme/assets/img/products/wing-btc-go-card-v1.webp" alt="การ์ดดาวน์โหลด WING BTC" width="960" height="480"><span class="go-ver">อัปเดตล่าสุด <b>V2.1</b></span></div>
+					<a class="btn btn-fire" href="#"><svg class="icon"><use href="#i-download"/></svg>ดาวน์โหลด WING BTC V2.1</a>
+					<a class="btn btn-neu" href="#"><svg class="icon"><use href="#i-book"/></svg>อ่านก่อนใช้ WING BTC</a>
+				</div>
+				<div class="go-prod">
+					<div class="go-prod-img"><img src="/theme/assets/img/products/wing-twin-go-card-v2.webp" alt="การ์ดดาวน์โหลด WING TWIN" width="960" height="480"><span class="go-ver">อัปเดตล่าสุด <b>V26.11</b></span></div>
+					<a class="btn btn-fire" href="#"><svg class="icon"><use href="#i-download"/></svg>ดาวน์โหลด WING TWIN V26.11</a>
+					<a class="btn btn-neu" href="#"><svg class="icon"><use href="#i-book"/></svg>อ่านก่อนใช้ WING TWIN</a>
+				</div>
+				<div class="go-btns">
+					<a class="btn btn-line" href="#"><svg class="icon"><use href="#i-line"/></svg>ขอเปิดสิทธิ์ทาง LINE</a>
+				</div>
+			</li>
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">5</span><h2>ติดตั้ง EA บน MT5</h2></div>
+				<p>วางไฟล์ในโฟลเดอร์ Experts ติ๊ก Allow DLL imports เปิด Algo Trading แล้วลาก EA ลงกราฟ M1 ของสินค้านั้น</p>
+				<div class="go-btns">
+					<a class="btn btn-neu" href="#"><svg class="icon"><use href="#i-book"/></svg>คู่มือติดตั้ง EA ทีละขั้น</a>
+				</div>
+			</li>
+			<li class="go-step">
+				<div class="go-step-top"><span class="step-no">6</span><h2>รันบน VPS</h2><span class="chip chip--yellow">แนะนำ</span></div>
+				<p>EA ทำงานเมื่อ MT5 เปิดอยู่ตลอด ใช้ Windows VPS แทนการเปิดคอมทิ้งไว้</p>
+				<div class="go-row">
+					<a class="btn btn-neu" href="#">Windows</a>
+					<a class="btn btn-neu" href="#">Android</a>
+					<a class="btn btn-neu" href="#">iPhone</a>
+				</div>
+			</li>
+		</ol>
+
+		<p class="go-risk">การเทรดมีความเสี่ยงสูง EA ไม่มีการตัดขาดทุน ผลในอดีตไม่รับประกันอนาคต · อ่านคำเตือนความเสี่ยงฉบับเต็ม</p>
+	</div>
+</main>
+
+</body>
+</html>
