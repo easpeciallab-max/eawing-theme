@@ -27,6 +27,9 @@ body.style-softsky {
 	--ss-line-raise: 6px 6px 14px rgba(6, 140, 60, 0.28), -6px -6px 14px var(--ss-light);
 	--ss-line-press: inset 4px 4px 9px rgba(3, 90, 38, 0.45), inset -3px -3px 8px rgba(120, 240, 170, 0.6);
 	--ss-yellow-raise: 4px 4px 10px rgba(194, 154, 0, 0.3), -4px -4px 10px var(--ss-light);
+	/* ของที่ลอยทับเนื้อหา (header แถบล่าง เมนู ปุ่มลอย การ์ดคุกกี้): เงาตกด้านล่างอย่างเดียว · เงาสว่างแบบนิวมอฟิซึมจะฟุ้งเป็นหมอกขาวเมื่อทับพื้นสีเข้ม */
+	--ss-float: 0 10px 28px rgba(10, 46, 102, 0.14), 0 2px 6px rgba(10, 46, 102, 0.08);
+	--ss-float-line: 1px solid rgba(10, 46, 102, 0.08);
 
 	/* ตัวแปรของ Glass Sky ที่โมดูลอ้างถึง: เปลี่ยนเป็นพื้นทึบ ไม่เบลอ */
 	--glass: transparent;
@@ -136,9 +139,9 @@ body.style-softsky::before,
 
 /* ชิปลอยบนภาพหน้าแรก */
 .style-softsky .hm-chip {
-	border: 1px solid var(--ss-edge) !important;
+	border: var(--ss-float-line) !important;
 	background: var(--ss-surface) !important;
-	box-shadow: var(--ss-raise-sm) !important;
+	box-shadow: var(--ss-float) !important;
 }
 
 /* ช่องรูปในการ์ด: กดลึกเป็นกรอบรูป */
@@ -321,8 +324,8 @@ body.style-softsky::before,
    6) Header: แคปซูลนูน · หน้าปัจจุบัน = ช่องกดลึก
    ========================================================== */
 .style-softsky .header-bar {
-	border: 1px solid var(--ss-edge);
-	box-shadow: var(--ss-raise) !important;
+	border: var(--ss-float-line);
+	box-shadow: var(--ss-float) !important;
 }
 
 .style-softsky .header-bar::before {
@@ -332,7 +335,7 @@ body.style-softsky::before,
 }
 
 .style-softsky .site-header.scrolled .header-bar {
-	box-shadow: var(--ss-raise) !important;
+	box-shadow: var(--ss-float) !important;
 }
 
 .style-softsky .site-header .nav-list > li > a:hover {
@@ -355,11 +358,11 @@ body.style-softsky::before,
 
 @media (min-width: 821px) {
 	.style-softsky .site-header .nav-list .sub-menu {
-		border: 1px solid var(--ss-edge);
+		border: var(--ss-float-line);
 		background: var(--ss-surface);
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
-		box-shadow: var(--ss-raise) !important;
+		box-shadow: var(--ss-float) !important;
 	}
 
 	.style-softsky .site-header .nav-list .sub-menu a:hover,
@@ -371,18 +374,37 @@ body.style-softsky::before,
 /* เมนูมือถือ (แผ่นที่เปิดจากปุ่มเมนู) */
 @media (max-width: 820px) {
 	.style-softsky .site-header .site-nav {
-		border: 1px solid var(--ss-edge);
+		border: var(--ss-float-line);
 		background: var(--ss-surface);
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
-		box-shadow: var(--ss-raise) !important;
+		box-shadow: var(--ss-float) !important;
 	}
 }
 
+/* ปุ่มเมนูมือถือ: วงกลมเรียบในแคปซูล (ไม่นูนซ้อน) · เปิดเมนู = ช่องกดลึก */
 .style-softsky .site-header .nav-toggle {
-	border: 1px solid var(--ss-edge);
-	background: var(--ss-surface);
-	box-shadow: var(--ss-raise-sm) !important;
+	width: 44px;
+	height: 44px;
+	gap: 4px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: none !important;
+}
+
+.style-softsky .site-header .nav-toggle span {
+	width: 20px;
+	height: 2.4px;
+	border-radius: 2px;
+}
+
+.style-softsky.nav-open .site-header .nav-toggle span:nth-child(1) {
+	transform: translateY(6.4px) rotate(45deg);
+}
+
+.style-softsky.nav-open .site-header .nav-toggle span:nth-child(3) {
+	transform: translateY(-6.4px) rotate(-45deg);
 }
 
 .style-softsky .site-header .nav-toggle[aria-expanded="true"],
@@ -396,9 +418,9 @@ body.style-softsky::before,
    ========================================================== */
 @media (max-width: 820px) {
 	.style-softsky .mobile-app-nav.dock {
-		border: 1px solid var(--ss-edge);
+		border: var(--ss-float-line);
 		background: var(--ss-surface);
-		box-shadow: 8px 8px 20px var(--ss-dark), -6px -6px 16px var(--ss-light) !important;
+		box-shadow: var(--ss-float) !important;
 	}
 
 	.style-softsky .dock-key {
@@ -444,16 +466,16 @@ body.style-softsky::before,
 /* ปุ่ม LINE ลอย: เขียว นูน */
 .style-softsky .line-fab .fab-core,
 .style-softsky .float-line .fab-core {
-	box-shadow: var(--ss-line-raise) !important;
+	box-shadow: none !important;
 }
 
 .style-softsky .line-fab,
 .style-softsky .float-line {
-	border: 1px solid var(--ss-edge);
+	border: var(--ss-float-line);
 	background: var(--ss-surface);
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
-	box-shadow: var(--ss-raise-sm) !important;
+	box-shadow: var(--ss-float) !important;
 }
 
 /* ==========================================================
@@ -861,11 +883,11 @@ body.style-softsky.link-hub-page {
    ========================================================== */
 .style-softsky .consent {
 	--consent-inset: var(--ss-bg);
-	border: 1px solid var(--ss-edge);
+	border: var(--ss-float-line);
 	background: var(--ss-surface);
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
-	box-shadow: var(--ss-raise-lg) !important;
+	box-shadow: var(--ss-float) !important;
 }
 
 .style-softsky .consent-cat {
