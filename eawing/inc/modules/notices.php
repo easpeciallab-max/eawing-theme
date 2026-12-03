@@ -100,7 +100,7 @@ function eaw_risk_minimal_content( $content ) {
 		return $content;
 	}
 	$out = preg_replace(
-		'#\s*<div class="callout callout--warn"><p><strong>(?:คำเตือนความเสี่ยง|ข้อควรรู้ด้านความเสี่ยง|ความเสี่ยงที่ควรรู้):</strong>.*?</p></div>#su',
+		'#\s*<div class="callout callout--warn">\s*<p>\s*<strong>(?:คำเตือนความเสี่ยง|ข้อควรรู้ด้านความเสี่ยง|ความเสี่ยงที่ควรรู้):</strong>.*?</p>\s*</div>#su',
 		'',
 		(string) $content
 	);
