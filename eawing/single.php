@@ -140,7 +140,8 @@ while ( have_posts() ) :
 								</aside>
 							<?php endif; ?>
 
-							<?php /* คำเตือนความเสี่ยง · ข้อความหลักเต็มเสมอ + คำเตือนเพิ่มของบทความ · ไม่ใช้ .reveal ให้เห็นทันทีแม้ JS ไม่ทำงาน */ ?>
+							<?php /* คำเตือนความเสี่ยง · ข้อความหลักเต็ม + คำเตือนเพิ่มของบทความ · ไม่ใช้ .reveal ให้เห็นทันทีแม้ JS ไม่ทำงาน · ซ่อนเมื่อใช้คำเตือนเฉพาะจุดจำเป็น (notices.php · บทความไม่มีตัวเลขผล ท้ายเว็บมีบรรทัดเตือนอยู่แล้ว) */ ?>
+							<?php if ( ! ( function_exists( 'eaw_risk_minimal' ) && eaw_risk_minimal() ) ) : ?>
 							<div class="pg-warn article-disclaimer">
 								<span class="tile tile--gold" aria-hidden="true"><?php echo eaw_icon( 'warn' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 								<div>
@@ -156,6 +157,7 @@ while ( have_posts() ) :
 									<?php endif; ?>
 								</div>
 							</div>
+							<?php endif; ?>
 						</div>
 					</div>
 				</div>

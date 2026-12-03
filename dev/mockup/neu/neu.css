@@ -279,7 +279,7 @@ p { margin: 0; }
 
 /* ---------- แพ็กเกจ ---------- */
 .tier { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-.tier.is-featured { box-shadow: var(--raise-lg); outline: 2px solid var(--yellow); outline-offset: -2px; }
+.tier.is-featured { box-shadow: var(--raise-lg); outline: 2px solid var(--blue); outline-offset: -2px; }
 .tier-head { display: flex; justify-content: space-between; align-items: center; }
 .tier-head h3 { font-size: 22px; }
 .tier-price { padding: 16px 18px; }
@@ -321,7 +321,7 @@ tbody td:first-child { color: var(--ink-2); font-weight: 600; }
 /* ---------- ชิ้นส่วน (ให้เจ้าของดูสถานะของปุ่ม) ---------- */
 .kit { padding: 28px; display: grid; gap: 22px; }
 .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.kit-row > span { width: 140px; font-size: 14px; color: var(--muted); }
+.kit-row > span:first-child { width: 140px; font-size: 14px; color: var(--muted); }
 .field { min-height: 52px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--bg); box-shadow: var(--inset); font: 16px var(--font-body); color: var(--ink); width: min(320px, 100%); }
 .field:focus { outline: 3px solid rgba(11, 92, 173, 0.35); }
 .seg { display: inline-flex; padding: 5px; border-radius: var(--r-pill); background: var(--bg); box-shadow: var(--inset-sm); gap: 4px; }
@@ -361,7 +361,7 @@ tbody td:first-child { color: var(--ink-2); font-weight: 600; }
 	.brand small { display: none; }
 	.hero-cta .btn { flex: 1 1 100%; }
 	.foot-grid { grid-template-columns: 1fr; }
-	.kit-row > span { width: 100%; }
+	.kit-row > span:first-child { width: 100%; }
 
 	.dock {
 		display: grid;
