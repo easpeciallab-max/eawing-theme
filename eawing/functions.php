@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EAW_VERSION', '1.0.92' );
+define( 'EAW_VERSION', '1.0.93' );
 
 /* --------------------------------------------------------------
  * Theme setup

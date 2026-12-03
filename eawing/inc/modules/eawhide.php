@@ -306,14 +306,18 @@ add_filter( 'the_content', 'eaw_eawhide_content', 1 );
 /**
  * แผนภาพที่วาดหน้าจอของ EA WING ไว้ในตัวภาพ (การ์ดล็อกอินสีเขียว) · ตอนซ่อนไม่แสดง ไม่ว่าจะอยู่ในเพจหรือบทความ
  */
+function eaw_eawhide_figure_hidden( $name ) {
+	return eaw_eawing_hidden() && in_array( (string) $name, array( 'license-flow', 'login-card-states' ), true );
+}
+
 add_filter(
 	'pre_do_shortcode_tag',
 	static function ( $out, $tag, $attr ) {
-		if ( 'eawing_figure' !== $tag || ! eaw_eawing_hidden() ) {
+		if ( 'eawing_figure' !== $tag ) {
 			return $out;
 		}
 		$name = is_array( $attr ) && isset( $attr['name'] ) ? (string) $attr['name'] : '';
-		return in_array( $name, array( 'license-flow', 'login-card-states' ), true ) ? '' : $out;
+		return eaw_eawhide_figure_hidden( $name ) ? '' : $out;
 	},
 	10,
 	3

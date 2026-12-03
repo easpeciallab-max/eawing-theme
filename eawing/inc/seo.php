@@ -400,6 +400,14 @@ function eaw_seo_product_schema() {
 	return apply_filters( 'eaw_seo_product_schema', $node );
 }
 
+/**
+ * เนื้อหาโพสต์สำหรับ schema / คำอธิบาย / รายการภาพ · ตัดช่วง eaw-on/eaw-off แบบเดียวกับหน้าเว็บ
+ */
+function eaw_seo_post_content( $post ) {
+	$content = (string) $post->post_content;
+	return function_exists( 'eaw_eawhide_content' ) ? eaw_eawhide_content( $content ) : $content;
+}
+
 function eaw_schema_extra() {
 	$faqs = array();
 
@@ -423,7 +431,7 @@ function eaw_schema_extra() {
 		$post = get_queried_object();
 		// เพจ/บทความที่ตั้งรหัสผ่าน: ไม่ดึงเนื้อหาไปใส่ schema (กันเนื้อหารั่วใน JSON-LD)
 		if ( $post && ! post_password_required( $post ) && ! empty( $post->post_content ) ) {
-			$faqs = eaw_faq_from_html( $post->post_content );
+			$faqs = eaw_faq_from_html( eaw_seo_post_content( $post ) );
 		}
 	}
 
@@ -679,7 +687,7 @@ function eaw_meta_description() {
 			return wp_strip_all_tags( $post->post_excerpt );
 		}
 		if ( $post && ! is_front_page() ) {
-			$text = eaw_seo_plain_text( $post->post_content );
+			$text = eaw_seo_plain_text( eaw_seo_post_content( $post ) );
 			if ( $text ) {
 				return mb_substr( $text, 0, 155 ) . ( mb_strlen( $text ) > 155 ? '…' : '' );
 			}
@@ -1292,9 +1300,12 @@ function eaw_seo_sitemap_theme_images( $images, $post_id ) {
 			$urls[] = $url;
 		}
 	}
-	if ( function_exists( 'eaw_figure_registry' ) && preg_match_all( '/\[eawing_figure[^\]]*name="([a-z0-9-]+)"/', (string) $post->post_content, $m ) ) {
+	if ( function_exists( 'eaw_figure_registry' ) && preg_match_all( '/\[eawing_figure[^\]]*name="([a-z0-9-]+)"/', eaw_seo_post_content( $post ), $m ) ) {
 		$registry = eaw_figure_registry();
 		foreach ( array_unique( $m[1] ) as $name ) {
+			if ( function_exists( 'eaw_eawhide_figure_hidden' ) && eaw_eawhide_figure_hidden( $name ) ) {
+				continue;
+			}
 			if ( ! empty( $registry[ $name ][0] ) ) {
 				$file   = (string) $registry[ $name ][0];
 				$urls[] = get_template_directory_uri() . '/assets/img/' . ( 0 === strpos( $file, '../' ) ? substr( $file, 3 ) : 'illus/' . $file );
