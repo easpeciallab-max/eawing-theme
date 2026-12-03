@@ -147,7 +147,7 @@ function eaw_homeplus_customizer_sections( $sections, $d ) {
 				'show_home_story'   => array( 'แสดงส่วนนี้', 'checkbox' ),
 				'home_story_title'  => array( 'หัวข้อ (H2)', 'text' ),
 				'home_story_lead'   => array( 'ย่อหน้าเกริ่น', 'textarea', $rule ),
-				'home_story_blocks' => array( 'หัวข้อย่อย (บรรทัดละ 1 ข้อ: หัวข้อ | เนื้อหา)', 'textarea', $rule ),
+				'home_story_blocks' => array( 'หัวข้อย่อย (บรรทัดละ 1 ข้อ: หัวข้อ | เนื้อหา | ชื่อไอคอนถ้าต้องการ เช่น lock wallet candles)', 'textarea', $rule ),
 				'home_story_img'        => array( 'แผนภาพ · จอคอม (แนวนอน · ว่าง = ซ่อน)', 'image', 'ค่าเริ่มต้น: แผนภาพ 4 ขั้นของธีม (1600×760)' ),
 				'home_story_img_mobile' => array( 'แผนภาพ · จอมือถือ (แนวตั้ง · ว่าง = ใช้ภาพจอคอม)', 'image' ),
 				'home_story_img_alt'    => array( 'คำอธิบายแผนภาพ (alt)', 'text' ),
@@ -310,7 +310,8 @@ function eaw_homeplus_section( $name ) {
  * ============================================================== */
 function eaw_homeplus_story() {
 	$blocks = eaw_homeplus_rows( eaw_mod( 'home_story_blocks' ), 2 );
-	$icons  = array( 'chart', 'gear', 'shield', 'lock' );
+	// ไอคอนไม่ซ้ำกันถึง 8 การ์ด · ช่องที่ 3 ของบรรทัด (ชื่อไอคอน) เลือกเองได้
+	$icons  = array( 'candles', 'bars', 'sliders', 'target', 'calc', 'clock', 'wallet', 'lock' );
 	$tiles  = array( 'gold', 'sky', 'navy', 'blue' );
 	$btn    = eaw_home_link( eaw_mod( 'home_story_url' ) );
 	?>
@@ -338,7 +339,13 @@ function eaw_homeplus_story() {
 		<div class="hp-story-grid">
 			<?php foreach ( $blocks as $i => $block ) : ?>
 				<article class="hp-story-item">
-					<span class="tile tile--<?php echo esc_attr( $tiles[ $i % 4 ] ); ?>" aria-hidden="true"><?php echo eaw_home_icon( $icons[ $i % 4 ], 'icon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<?php
+					$icon_svg = isset( $block[2] ) && '' !== $block[2] ? eaw_home_icon( sanitize_key( $block[2] ), 'icon' ) : '';
+					if ( '' === $icon_svg ) {
+						$icon_svg = eaw_home_icon( $icons[ $i % count( $icons ) ], 'icon' );
+					}
+					?>
+					<span class="tile tile--<?php echo esc_attr( $tiles[ $i % 4 ] ); ?>" aria-hidden="true"><?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG ?></span>
 					<h3 class="hp-h3"><?php echo eaw_text( $block[0] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?></h3>
 					<p><?php echo eaw_text( isset( $block[1] ) ? $block[1] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?></p>
 				</article>

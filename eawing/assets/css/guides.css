@@ -84,7 +84,7 @@
 .gd-hero--quick .gd-hero-panel {
 	grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
 	gap: clamp(24px, 4vw, 56px);
-	align-items: center;
+	align-items: start; /* หัวข้อชิดบน · กล่องขั้นตอนสั้นยาวเท่าไรหัวข้อก็ไม่ลอยกลาง */
 }
 
 .gd-hero-text,
