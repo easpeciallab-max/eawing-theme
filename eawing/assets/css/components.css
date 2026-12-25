@@ -483,6 +483,20 @@
 	text-align: center;
 }
 
+/* ภาพหน้าจอกว้าง (แผง WING TWIN): จอแคบเลื่อนข้างแทนการย่อจนอ่านไม่ออก */
+@media (max-width: 680px) {
+	.eaw-figure--scroll picture {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.eaw-figure--scroll img,
+	.entry-content .eaw-figure--scroll img {
+		width: 660px;
+		max-width: none;
+	}
+}
+
 /* ภาพหน้าจอเล็ก (เช่น หน้าต่าง Navigator): แสดงไม่เกินขนาดจริง วางกลางกรอบ ไม่ยืดจนแตก */
 .eaw-figure--fit {
 	padding: 14px;

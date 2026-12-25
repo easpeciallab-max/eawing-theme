@@ -175,7 +175,7 @@ function eaw_sc_figure( $atts ) {
 	$alt  = '' !== trim( (string) $atts['alt'] ) ? $atts['alt'] : $fig[2];
 	$w    = isset( $fig[3] ) ? (int) $fig[3] : 1600;
 	$h    = isset( $fig[4] ) ? (int) $fig[4] : 760;
-	$html = '<figure class="eaw-figure' . ( ! empty( $fig[5] ) ? ' eaw-figure--fit' : '' ) . '"><picture>';
+	$html = '<figure class="eaw-figure' . ( ! empty( $fig[5] ) ? ' eaw-figure--fit' : '' ) . ( ! empty( $fig[6] ) ? ' eaw-figure--scroll' : '' ) . '"><picture>';
 	if ( ! empty( $fig[1] ) ) {
 		$html .= '<source media="(max-width: 680px)" srcset="' . esc_url( $base . $fig[1] ) . '" width="800" height="1140">';
 	}
